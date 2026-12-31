@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "How patient appointment contact details are collected, retained, protected, and deleted under the DPDP Act 2023 and 2025 Rules.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function PrivacyPage() {
   const settings = await getClinicSettings();

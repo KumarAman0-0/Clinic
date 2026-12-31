@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
@@ -61,6 +62,8 @@ export async function POST(request: Request) {
     metadata: { name: service.name },
   });
 
+  revalidatePath("/");
+  revalidatePath("/services");
   return NextResponse.json({ service }, { status: 201 });
 }
 
@@ -111,6 +114,8 @@ export async function PUT(request: Request) {
       metadata: { name: service.name, active: service.active },
     });
 
+    revalidatePath("/");
+    revalidatePath("/services");
     return NextResponse.json({ service });
   } catch {
     return NextResponse.json({ error: "Service not found." }, { status: 404 });
@@ -139,6 +144,8 @@ export async function DELETE(request: NextRequest) {
       entityType: "service",
       recordId: id,
     });
+    revalidatePath("/");
+    revalidatePath("/services");
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Service not found." }, { status: 404 });

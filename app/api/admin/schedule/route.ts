@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
@@ -169,6 +170,9 @@ export async function PUT(request: Request) {
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/doctors");
+    revalidatePath("/appointment");
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error(

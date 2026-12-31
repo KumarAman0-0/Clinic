@@ -9,7 +9,7 @@ import { buildTelUrl, formatFee } from "@/lib/content";
 import { WeeklyTimetable } from "@/components/public/WeeklyTimetable";
 import { VisitJourney } from "@/components/public/VisitJourney";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [settings, doctors, services] = await Promise.all([
@@ -27,7 +27,7 @@ export default async function HomePage() {
         <div className="relative">
           <div className="relative h-[clamp(220px,52vw,580px)] overflow-hidden rounded-[22px] bg-surface-sand">
             <Image
-              src="/images/hero-clinic.jpg"
+              src="/images/hero-clinic.webp"
               alt="Deep green stethoscope and a fresh sprig of neem leaves on warm cream paper"
               fill
               priority
@@ -79,7 +79,7 @@ export default async function HomePage() {
       >
         <div className="relative min-h-[300px] sm:min-h-[420px] lg:min-h-[560px]">
           <Image
-            src="/images/services-clinic.jpg"
+            src="/images/services-clinic.webp"
             alt="Cream linen notebook, matte dark green pen, glass of water, and neem leaves on warm stone"
             fill
             sizes="(max-width: 1024px) 100vw, 46vw"

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
@@ -80,5 +81,6 @@ export async function PUT(request: Request) {
     recordId: "1",
   });
 
+  revalidatePath("/", "layout");
   return NextResponse.json({ settings });
 }

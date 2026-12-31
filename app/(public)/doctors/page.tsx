@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "View doctor qualifications, specialities, medical council registration numbers, consultation fees, and weekly OPD timings.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function DoctorsPage() {
   const doctors = await getActiveDoctors();

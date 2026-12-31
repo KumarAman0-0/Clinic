@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "List of outpatient services, facilities, and applicable fees.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ServicesPage() {
   const services = await getActiveServices();

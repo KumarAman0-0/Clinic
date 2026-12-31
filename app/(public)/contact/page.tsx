@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Clinic address, map location, phone number, WhatsApp, and timings.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ContactPage() {
   const settings = await getClinicSettings();

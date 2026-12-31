@@ -768,7 +768,7 @@ export function BookingForm({
           <div className="sticky top-24 overflow-hidden rounded-[22px] bg-surface-sand">
             <div className="relative aspect-[4/5] w-full">
               <Image
-                src="/images/services-clinic.jpg"
+                src="/images/services-clinic.webp"
                 alt="Minimalist clinic desk with cream linen notebook, dark green pen, glass of water, and neem leaves"
                 fill
                 sizes="38vw"

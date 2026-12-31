@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { writeAuditLog } from "@/lib/audit";
@@ -64,6 +65,9 @@ export async function PUT(request: Request) {
       recordId: doctor.id,
     });
 
+    revalidatePath("/");
+    revalidatePath("/doctors");
+    revalidatePath("/appointment");
     return NextResponse.json({ doctor });
   } catch {
     return NextResponse.json({ error: "Doctor not found." }, { status: 404 });

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "@/lib/db";
 import {
   DEMO_CLINIC_SETTINGS,
@@ -63,7 +64,7 @@ const FALLBACK_SERVICES: PublicService[] = DEMO_SERVICES.map((s) => ({
   fee: s.fee,
 }));
 
-export async function getClinicSettings(): Promise<PublicClinicSettings> {
+export const getClinicSettings = cache(async (): Promise<PublicClinicSettings> => {
   if (!process.env.DATABASE_URL) {
     return FALLBACK_SETTINGS;
   }
@@ -86,9 +87,9 @@ export async function getClinicSettings(): Promise<PublicClinicSettings> {
   } catch {
     return FALLBACK_SETTINGS;
   }
-}
+});
 
-export async function getActiveDoctors(): Promise<PublicDoctor[]> {
+export const getActiveDoctors = cache(async (): Promise<PublicDoctor[]> => {
   if (!process.env.DATABASE_URL) {
     return FALLBACK_DOCTORS;
   }
@@ -122,9 +123,9 @@ export async function getActiveDoctors(): Promise<PublicDoctor[]> {
   } catch {
     return FALLBACK_DOCTORS;
   }
-}
+});
 
-export async function getActiveServices(): Promise<PublicService[]> {
+export const getActiveServices = cache(async (): Promise<PublicService[]> => {
   if (!process.env.DATABASE_URL) {
     return FALLBACK_SERVICES;
   }
@@ -142,4 +143,4 @@ export async function getActiveServices(): Promise<PublicService[]> {
   } catch {
     return FALLBACK_SERVICES;
   }
-}
+});
