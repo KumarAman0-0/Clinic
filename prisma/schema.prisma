@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  receptionist
+}
+
+enum AppointmentStatus {
+  booked
+  arrived
+  done
+  cancelled
+  no_show @map("no-show")
+}
+
+enum AppointmentSource {
+  online
+  walk_in
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  role         UserRole
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model Doctor {
+  id            String        @id @default(cuid())
+  name          String
+  qualification String
+  speciality    String
+  council       String
+  regNumber     String        @map("reg_number")
+  fee           Int?
+  bio           String?
+  active        Boolean       @default(true)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  schedules     Schedule[]
+  leaves        Leave[]
+  appointments  Appointment[]
+
+  @@map("doctors")
+}
+
+model Schedule {
+  id          String   @id @default(cuid())
+  doctorId    String   @map("doctor_id")
+  weekday     Int      // 0 = Sunday .. 6 = Saturday (Asia/Kolkata)
+  startTime   String   @map("start_time") // "HH:mm" in Asia/Kolkata
+  endTime     String   @map("end_time")   // "HH:mm" in Asia/Kolkata
+  slotMinutes Int      @map("slot_minutes")
+  doctor      Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, weekday])
+  @@map("schedules")
+}
+
+model Leave {
+  id        String   @id @default(cuid())
+  doctorId  String   @map("doctor_id")
+  date      DateTime @db.Date
+  reason    String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, date])
+  @@map("leaves")
+}
+
+model Appointment {
+  id          String            @id @default(cuid())
+  doctorId    String            @map("doctor_id")
+  patientName String            @map("patient_name")
+  phone       String
+  slotStart   DateTime          @map("slot_start") @db.Timestamptz(3)
+  tokenDate   DateTime          @map("token_date") @db.Date
+  tokenNo     Int               @map("token_no")
+  source      AppointmentSource @default(online)
+  status      AppointmentStatus @default(booked)
+  consentAt   DateTime?         @map("consent_at") @db.Timestamptz(3)
+  // Stores SHA-256 hex digest of the raw cancel token returned once to the patient
+  cancelKey   String?           @map("cancel_key")
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  doctor      Doctor            @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+
+  // NOTE: Double-booking protection uses a PostgreSQL partial unique index added
+  // in prisma/migrations/20261231000000_init/migration.sql:
+  //   UNIQUE INDEX appointments_doctor_slot_active_key ON appointments (doctor_id, slot_start)
+  //   WHERE status <> 'cancelled';
+  @@unique([doctorId, tokenDate, tokenNo])
+  @@index([doctorId, slotStart])
+  @@index([tokenDate, status])
+  @@map("appointments")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  fee         Int?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("services")
+}
+
+model ClinicSettings {
+  id                     Int      @id @default(1)
+  name                   String
+  address                String
+  phone                  String
+  whatsapp               String   @default("")
+  email                  String   @default("")
+  cmoRegNumber           String   @map("cmo_reg_number")
+  mapUrl                 String   @default("") @map("map_url")
+  timingsSummary         String   @default("") @map("timings_summary")
+  privacyRetentionPeriod String   @default("") @map("privacy_retention_period")
+  grievanceContact       String   @default("") @map("grievance_contact")
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("clinic_settings")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?  @map("user_id")
+  action     String
+  entityType String   @default("") @map("entity_type")
+  recordId   String?  @map("record_id")
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("audit_logs")
+}
