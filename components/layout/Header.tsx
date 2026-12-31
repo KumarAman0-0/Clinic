@@ -22,18 +22,40 @@ const PUBLIC_NAV = [
 export function ClinicLogoMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 30 30"
+      viewBox="0 0 32 32"
       aria-hidden="true"
       className={className}
       fill="none"
     >
+      {/* Minimal balanced stethoscope mark */}
       <path
-        d="M15 27V12M15 18C7 18 4 12 4 5c7 0 11 4.5 11 12M15 22c7 0 11-4.5 11-11-6.5 0-11 4-11 10"
+        d="M5 5h3M15 5h3"
         stroke="currentColor"
         strokeWidth="2.4"
         strokeLinecap="round"
+      />
+      <path
+        d="M6.5 5v6a5 5 0 0 0 10 0V5"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <path
+        d="M11.5 16v5a6 6 0 0 0 12 0v-4.2"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="23.5"
+        cy="13.5"
+        r="3.2"
+        stroke="currentColor"
+        strokeWidth="2.2"
+      />
+      <circle cx="23.5" cy="13.5" r="1" fill="currentColor" />
     </svg>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { RefreshSplashLoader } from "@/components/ui/RefreshSplashLoader";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -40,7 +41,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="flex min-h-dvh flex-col antialiased">{children}</body>
+      <body className="flex min-h-dvh flex-col antialiased">
+        <RefreshSplashLoader />
+        {children}
+      </body>
     </html>
   );
 }
