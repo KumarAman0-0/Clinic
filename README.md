@@ -1,8 +1,29 @@
 # Clinic Website (Uttar Pradesh, India)
 
+**Live Demo (Vercel):** [https://clinic-website-delta-ashy.vercel.app](https://clinic-website-delta-ashy.vercel.app)
+
 A mobile-first, compliance-oriented Next.js application for an outpatient clinic in Uttar Pradesh, India. Patients can view doctor profiles, services, fees, timings, and book an appointment token online without logging in. Clinic staff manage appointments, walk-ins, schedules, leave days, services, and clinic settings from a role-protected admin panel.
 
-> **Disclaimer:** Placeholder values (`[Clinic Name]`, `[Doctor Name]`, `[CMO Registration Number]`, `[Medical Council Reg. No.]`, etc.) are used throughout. Never publish placeholder details. Before launch, confirm legal and regulatory compliance with your district CMO office or a qualified legal advisor (AYUSH and dental rules may differ).
+> **Disclaimer:** The live demo currently uses clearly labeled fictional sample data (`Gomti Family Clinic (Demo)`, `DEMO-CMO-UP-00000`, `DEMO-REG-000x`, `+91 00000 00000`, `.example` emails). Never publish demo or placeholder details to production. Before launch, replace all clinic details and confirm legal and regulatory compliance with your district CMO office or a qualified legal advisor (AYUSH and dental rules may differ).
+
+## Screenshots
+
+### Home Page (Desktop)
+![Home Page Hero and Timetable](docs/screenshots/home-desktop.png)
+
+### Full Home Page Overview
+![Full Home Page Layout](docs/screenshots/home-full.png)
+
+### Consulting Doctors (3-Color Editorial Cards)
+![Doctors Page](docs/screenshots/doctors-desktop.png)
+
+### Appointment Booking (Pill-Chip Flow)
+![Appointment Booking Page](docs/screenshots/appointment-desktop.png)
+
+### Mobile Responsive View & Stethoscope Refresh Loader
+| Mobile (`390×844`) | Refresh Loading Animation |
+| :---: | :---: |
+| ![Mobile Home View](docs/screenshots/home-mobile.png) | ![Stethoscope Loading Animation](docs/screenshots/loading-animation.png) |
 
 ## Tech Stack
 
